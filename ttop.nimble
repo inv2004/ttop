@@ -1,6 +1,6 @@
 # Package
 
-version = "1.6.2"
+version = "1.8.0"
 author = "inv2004"
 description = "Monitoring tool with historical snapshots and alerts"
 license = "MIT"
@@ -9,7 +9,7 @@ bin = @["ttop"]
 
 # Dependencies
 
-requires "nim >= 2.0.10"
+requires "nim >= 2.4.4"
 
 requires "https://github.com/inv2004/illwill"
 requires "zippy"

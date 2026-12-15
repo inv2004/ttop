@@ -1,6 +1,6 @@
 # Package
 
-version = "1.8.0"
+version = "1.8.1"
 author = "inv2004"
 description = "Monitoring tool with historical snapshots and alerts"
 license = "MIT"

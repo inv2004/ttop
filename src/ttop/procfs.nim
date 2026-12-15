@@ -373,9 +373,11 @@ proc diskInfo*(): OrderedTableRef[string, Disk] =
       if line.startsWith("/dev/"):
         if line.startsWith("/dev/loop"):
           continue
-        let parts = line.split(maxsplit = 2)
+        let parts = line.split(maxsplit = 3)
         let name = parts[0]
         if name in result:
+          continue
+        if "ro" in parts[3].split(","):
           continue
         let path = parts[1]
         var stat: Statvfs
@@ -618,14 +620,17 @@ proc group*(pidsInfo: PidsTable, kernel: bool): PidsTable =
     inc i
 
 when isMainModule:
-  import format
-  let t = parseSize("2009312 kB")
-  let f = parseSize("1147380 kB")
-  let a = parseSize("1607008 kB")
-  let b = parseSize("21344 kB")
-  let c = parseSize("625488 kB")
-  echo formatD(a, t)
-  echo formatD(f, t)
-  echo formatD(f + b , t)
-  echo formatD(f + c , t)
-  echo formatD(f + b + c , t)
+  # import format
+  # let t = parseSize("2009312 kB")
+  # let f = parseSize("1147380 kB")
+  # let a = parseSize("1607008 kB")
+  # let b = parseSize("21344 kB")
+  # let c = parseSize("625488 kB")
+  # echo formatD(a, t)
+  # echo formatD(f, t)
+  # echo formatD(f + b , t)
+  # echo formatD(f + c , t)
+  # echo formatD(f + b + c , t)
+
+  for k, v in diskInfo():
+    echo k, ": ", v
